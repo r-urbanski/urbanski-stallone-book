@@ -1,0 +1,32 @@
+@import 'var';
+@import 'media';
+
+.module,
+.full-module {
+    width: 100%;
+    margin: 0 auto;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+@each $breakpoint, $size in $module-max-widths {
+    @include media-min($breakpoint) {
+        .module {
+            max-width: $size;
+        }
+    }
+}
+
+button.primary {
+    background-color: $primary-bg;
+    color: #fff;
+    font-size: 0.9rem;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+        color: #fff !important;
+        background-color: mix(#000, $primary-bg, 25%);
+    }
+}

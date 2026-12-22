@@ -1,0 +1,75 @@
+@import 'var';
+
+@for $weight from 1 through 9 {
+    $font-weight: $weight * 100;
+
+    @font-face {
+        font-family: $font-family;
+        font-weight: $font-weight;
+        font-display: swap;
+        src: url('../../assets/fonts/#{$font-family}-#{$font-weight}.ttf') format('truetype');
+    }
+}
+
+* {
+    box-sizing: border-box;
+    font-family: $font-family, Helvetica, Arial;
+}
+
+html {
+    font-size: $font-size;
+    color: $text-color-primary;
+    line-height: $line-height;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    margin: 0;
+    background-color: $body-bg-primary;
+    // background-color: #fff;
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 400;
+}
+
+@each $tag, $fs in $fs-tags {
+    #{$tag} {
+        font-size: $fs;
+    }
+}
+
+ol,
+ul {
+    padding: 0;
+    list-style-position: inside;
+    list-style: none;
+}
+
+fieldset,
+figure {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+button {
+    border: 0;
+    padding: 0;
+    display: flex;
+    background-color: transparent;
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: $text-color-primary;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
